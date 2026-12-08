@@ -1,0 +1,37 @@
+name: Request access to the source code
+description: Ask for an invite to the private Airscope repository.
+title: "Access request: "
+labels: ["access-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest in Airscope. The source code lives in a private repository.
+        Fill this in and I'll reply here. If approved, you'll get a GitHub invitation by email.
+  - type: input
+    id: github
+    attributes:
+      label: Your GitHub username
+      description: The invite is sent to this account.
+      placeholder: octocat
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: Name and role or company (optional)
+      placeholder: e.g. Network engineer at Example Corp
+  - type: textarea
+    id: why
+    attributes:
+      label: What would you like to do with it?
+      description: For example, try it on your Mac, review the code, or discuss a role.
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Terms
+      options:
+        - label: I understand the code is shared for review and personal use only, and I won't redistribute it.
+          required: true
